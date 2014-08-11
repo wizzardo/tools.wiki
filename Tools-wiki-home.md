@@ -3,7 +3,7 @@ Tools
 
 It is a pack of useful and simple tools for java developers, such as
 
-  - http client
+  - [http client]
   - json parser
   - xml parser
   - date parser (iso 8601)
@@ -11,3 +11,5 @@ It is a pack of useful and simple tools for java developers, such as
   - image transformations
   - md5, sha-1 hashes
   - and others..
+
+[http client]:https://github.com/wizzardo/Tools/wiki/HttpClient
