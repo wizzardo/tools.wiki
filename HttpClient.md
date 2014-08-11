@@ -19,7 +19,7 @@ or maybe want to upload file
 ```java
 HttpClient.connect("url")
     .addFile("fieldName", "path to file on disk") 
-    /*.addByteArray("array", data,"fileName") */
+    .addByteArray("array", data,"fileName")
 // by adding file or byte[] you will create a multipart request
     .post()
     .getResponseCode()
