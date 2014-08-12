@@ -33,9 +33,9 @@ HttpClient.connect("url")
     .asString()
 ```
 
-If you are using HttpClient, cookies are stored in inner HttpSession instance.
+If you use HttpClient, cookies are stored in inner HttpSession instance.
 
-you can create own instance of HttpSession to separate cookies, also you can set default request parameters
+You can create own instance of HttpSession to separate cookies, also you can set default request parameters
 
 ```java
 HttpSession session = new HttpSession()
