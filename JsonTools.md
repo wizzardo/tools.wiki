@@ -16,7 +16,7 @@ Let's parse json like:
 }
 ```
 
-with JsonTools it will be 
+with JsonTools it will be like this:
 ```java
 JsonObject data = JsonTools.parse(json).asJsonObject();
 System.out.println("name: " + data.get("name").asString());
