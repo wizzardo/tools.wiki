@@ -42,7 +42,7 @@ class Message {
 }
 ```
 
-...then code will be much easier:
+...then code will be much simpler:
 ```java
 User user = JsonTools.parse(json, User.class);
 ```
