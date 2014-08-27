@@ -1,4 +1,4 @@
-Let's parse json like:
+Let's parse json like this one:
 ```json
 {
     "name": "John",
@@ -28,7 +28,7 @@ for (JsonItem item : data.get("messages").asJsonArray()) {
 }
 ```
 
-or if we have classes
+Or, if we have classes...
 ```java
 class User {
     String name;
@@ -42,12 +42,12 @@ class Message {
 }
 ```
 
-code will be much easier
+...then code will be much easier:
 ```java
 User user = JsonTools.parse(json, User.class);
 ```
 
-also JsonTools can parse into list or map:
+Also, JsonTools can parse into list or map:
 ```java
 List<Message> messages = JsonTools.parse(json, List.class, Message.class);
 JsonTools.parse("{foo: bar}", Map.class, String.class,String.class);
