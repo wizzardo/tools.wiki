@@ -1,4 +1,4 @@
-Let's parse json like
+Let's parse json like:
 ```json
 {
     "name": "John",
