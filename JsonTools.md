@@ -19,12 +19,12 @@ Let's parse json like this one:
 with JsonTools it will be like this:
 ```java
 JsonObject data = JsonTools.parse(json).asJsonObject();
-System.out.println("name: " + data.get("name").asString());
-System.out.println("id: " + data.getAsInteger("id"));
-System.out.println("messages:");
+String name = data.get("name").asString();
+int id = data.getAsInteger("id");
+Map<Date,String> messages = new TreeMap<Date,String>();
 for (JsonItem item : data.get("messages").asJsonArray()) {
-    System.out.println("    " + item.asJsonObject().get("date").getAs(Date.class) +
-        ": " + item.asJsonObject().getAsString("message"));
+    JsonObject message = item.asJsonObject();
+    messages.put(message.get("date").getAs(Date.class), message.getAsString("message"));
 }
 ```
 
