@@ -24,7 +24,8 @@ int id = data.getAsInteger("id");
 Map<Date,String> messages = new TreeMap<Date,String>();
 for (JsonItem item : data.get("messages").asJsonArray()) {
     JsonObject message = item.asJsonObject();
-    messages.put(message.get("date").getAs(Date.class), message.getAsString("message"));
+    messages.put(message.get("date").getAs(Date.class), 
+                    message.getAsString("message"));
 }
 ```
 
@@ -52,6 +53,8 @@ Also, JsonTools can parse into list or map:
 List<Message> messages = JsonTools.parse(json, List.class, Message.class);
 JsonTools.parse("{foo: bar}", Map.class, String.class,String.class);
 //  or even more complex
-JsonTools.parse("{foo: [1,2,3]}", Map.class, new Generic(String.class), new Generic(int[].class))
-JsonTools.parse("{foo: [1,2,3]}", Map.class, new Generic(String.class), new Generic(List.class, Integer.class))
+JsonTools.parse("{foo: [1,2,3]}", Map.class, 
+                    new Generic(String.class), new Generic(int[].class))
+JsonTools.parse("{foo: [1,2,3]}", Map.class, 
+                    new Generic(String.class), new Generic(List.class, Integer.class))
 ``` 
