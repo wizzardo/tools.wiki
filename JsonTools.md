@@ -1,3 +1,6 @@
+Json parsing
+======
+
 Let's parse json like this one:
 ```json
 {
@@ -58,3 +61,36 @@ JsonTools.parse("{foo: [1,2,3]}", Map.class,
 JsonTools.parse("{foo: [1,2,3]}", Map.class, 
     new Generic(String.class), new Generic(List.class, Integer.class))
 ``` 
+
+Creating json
+======
+
+JsonTools can serialize any java object for you:
+```java
+String json = JsonTools.serialize(user);
+// {"name":"John","id":12345,"messages":[{"date":"2014-08-26T10:04:03Z", ...
+
+json = JsonTools.serialize(new int[]{1,2,3});
+//[1,2,3]
+
+Map<String, Integer> map = new HashMap<String, Integer>();
+map.put("one", 1);
+map.put("two", 2);
+json = JsonTools.serialize(map);
+//{"one":1,"two":2}
+```
+
+Or you can build json manually:
+```java
+String json = new JsonObject()
+    .append("foo", "bar")
+    .append("object", new JsonObject()
+                    .append("key", "value")
+    )
+    .append("array", new JsonArray()
+                    .append(1)
+                    .append(2)
+                    .append(3)
+    ).toString()
+//{"foo":"bar","object":{"key":"value"},"array":[1,2,3]}    
+```
