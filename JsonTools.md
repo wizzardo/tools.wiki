@@ -54,7 +54,7 @@ List<Message> messages = JsonTools.parse(json, List.class, Message.class);
 JsonTools.parse("{foo: bar}", Map.class, String.class,String.class);
 //  or even more complex
 JsonTools.parse("{foo: [1,2,3]}", Map.class, 
-                    new Generic(String.class), new Generic(int[].class))
+    new Generic(String.class), new Generic(int[].class))
 JsonTools.parse("{foo: [1,2,3]}", Map.class, 
-                    new Generic(String.class), new Generic(List.class, Integer.class))
+    new Generic(String.class), new Generic(List.class, Integer.class))
 ``` 
